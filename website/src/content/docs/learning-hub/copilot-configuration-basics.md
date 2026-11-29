@@ -880,6 +880,16 @@ copilot --config-dir ~/.my-copilot-config
 
 Set `COPILOT_HOME` in your shell profile to use a custom config directory across all sessions. This is especially useful when running multiple Copilot configurations for different projects or teams.
 
+### Recent Configuration and Permission Changes (v1.0.116–v1.0.117)
+
+- **`env` setting** *(v1.0.116+)*: Set environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with or without the sandbox.
+- **Sandbox custom CA certificates** *(v1.0.117+)*: Use `sandbox.userPolicy.network.extraCaCertificates` in user or managed settings to trust custom CA certificates for sandboxed commands behind TLS-intercepting proxies. `/sandbox policy` also flags grants that point at broken symlinks.
+- **Explicit tool exposure for custom agents** *(v1.0.117+)*: Custom agents can opt in to specific tools, and subagents respect the tool list in their agent file even when it has no prompt.
+- **MCP approvals are scoped**: Approving an MCP server's tools for a session no longer also approves built-in requests (such as shell commands) when the server's name matches a built-in permission type. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`.
+- **Plugin and MCP overlap warnings** *(v1.0.116+)*: `/mcp` warns when a plugin and a standalone MCP server connect to the same endpoint and shows how to disable one.
+- **Assisted Permissions in plan mode**: Copilot asks before actions like creating a branch or installing packages, rather than auto-approving them before you approve the plan.
+- **MCP tool cache**: Set `COPILOT_MCP_TOOL_CACHE=false` to keep the MCP tool cache disabled across reloads.
+
 ### Shell Completion
 
 The `copilot completion` subcommand generates a static shell completion script for subcommands, flags, and known option values. Once installed, pressing Tab auto-completes Copilot CLI commands in your terminal.
