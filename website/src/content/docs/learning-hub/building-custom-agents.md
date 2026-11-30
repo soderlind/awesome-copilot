@@ -108,6 +108,8 @@ tools: ['codebase', 'terminal', 'github']
 
 For MCP server tools, reference them by server name (e.g., `postgres`, `docker`). See [Understanding MCP Servers](../understanding-mcp-servers/) for details.
 
+> **Copilot CLI note** *(v1.0.117+)*: Custom agents can opt in to tools through explicit tool exposure, and subagents respect the `tools` list in their agent file even when the file has no prompt body.
+
 ### Agent Instructions
 
 After the frontmatter, write Markdown instructions that define the agent's behavior. Structure these clearly:
