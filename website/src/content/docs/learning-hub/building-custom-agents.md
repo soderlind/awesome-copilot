@@ -73,6 +73,8 @@ tools: ['codebase', 'terminal', 'github']
 
 **model** (recommended): The AI model that powers the agent. Choose based on the complexity of the task—use more capable models for nuanced reasoning.
 
+**Tool exposure in Copilot CLI** *(v1.0.117+)*: Custom agents can opt in to tools explicitly, and subagents respect the tool list in their agent file, even when the file has no prompt body.
+
 > **Model fallback lists (v1.0.83+)**: `model` can list several models, tried in order until one is available to you — useful if your preferred model is temporarily rate-limited or not enrolled for your account. Pair it with `model-policy: required` to keep the agent restricted to that list even if the user tries to switch models mid-session:
 >
 > ```yaml
