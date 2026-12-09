@@ -3,7 +3,7 @@ title: 'Creating Effective Skills'
 description: 'Master the art of writing reusable, shareable skill folders that deliver consistent results across your team.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-07-13
+lastUpdated: 2026-12-09
 estimatedReadingTime: '9 minutes'
 tags:
   - skills
@@ -135,6 +135,8 @@ The `description` field is critical for agent discovery. Write it so that agents
 ❌ **Poor**: `'Commit helper'`
 
 Include trigger keywords and contextual cues that help agents match the skill to user intent.
+
+**Skill prompt budget** *(v1.0.123+)*: If your skill information exceeds the prompt budget, Copilot CLI shortens or omits it and warns you. Keep descriptions concise, or raise the limit with the `SKILL_CHAR_BUDGET` setting.
 
 ### Optional Fields
 
