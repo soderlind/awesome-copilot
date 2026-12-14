@@ -665,6 +665,12 @@ This keeps you in control of skill evolution — the agent can propose skill imp
 
 > **Note**: Session history, file tracking, and the `/chronicle` command were previously experimental features. As of v1.0.40, they are available to all users without enabling experimental mode.
 
+To list sessions without opening the interactive CLI, run `copilot sessions list` *(v1.0.125+)*. It shows local or remote sessions and supports `--json` output for scripting:
+
+```bash
+copilot sessions list --json
+```
+
 The `/diagnose` command (v1.0.64+) analyzes the current session's logs and surfaces diagnostic information to help troubleshoot unexpected behavior, performance issues, or errors:
 
 ```
