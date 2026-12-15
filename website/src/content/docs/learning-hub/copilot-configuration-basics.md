@@ -431,12 +431,17 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 | `stayInAutopilot` | Keep the CLI in autopilot mode after an autopilot task completes, instead of returning to interactive mode (v1.0.69+) |
 | `defaultMode` | Startup mode for new interactive sessions (e.g., `interactive`, `autopilot`, `plan`) (v1.0.81+) |
 | `defaultPermissionMode` | Default approval behaviour for new interactive sessions, independent from `defaultMode` (v1.0.81+) |
+| `reasoningSummary` | Choose automatic, concise, detailed, or no reasoning summaries in the CLI (v1.0.126+) |
 
 > **Note**: Older snake_case names (e.g., `include_gitignored`, `auto_updates_channel`) are still accepted for backward compatibility, but camelCase is now the preferred format.
 
 > **Session restore after a crash (v1.0.81+)**: If the CLI is interrupted unexpectedly — a crash or a machine restart — startup now offers to restore any sessions that were still open, so you don't have to reopen each terminal by hand.
 
 > **Piping an auth token (v1.0.81+)**: Use `copilot login --with-token` to read an authentication token from stdin instead of going through the interactive browser or device-code flow — useful for scripted or containerized setups where a token is already available in the environment.
+
+> **Listing sessions from scripts (v1.0.125+)**: `copilot sessions list` lists local or remote sessions without opening the interactive CLI; add `--json` for machine-readable output.
+
+> **Sandbox auth isolation (v1.0.126+)**: Sandboxed shells now always isolate `GH_CONFIG_DIR`. If you relied on a readable `GH_CONFIG_DIR` with `sandbox.auth.gh` off, set `sandbox.auth.gh: true` to keep GitHub CLI authentication working inside the sandbox.
 
 In addition to the main config file, GitHub Copilot CLI reads two optional per-project files for repository-specific overrides:
 
