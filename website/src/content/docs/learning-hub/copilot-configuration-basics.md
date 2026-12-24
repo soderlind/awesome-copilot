@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-24
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,20 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+*(v1.0.129+)* Project skills can also live in `.copilot/skills/` within a repository. They load only in trusted workspaces.
+
+### Saving Access to Additional Folders
+
+Use `/add-dir <dir>` to give Copilot access to a folder outside your launch directory. *(v1.0.129+)* Add `--save` to keep that access for future sessions in the same repository. Eligible permission prompts offer this too.
+
+```
+/add-dir ../shared-library --save
+/list-dirs
+/remove-dir
+```
+
+`/list-dirs` shows saved folders, and `/remove-dir` revokes access. Save only folders that you want every future session in the repository to reach.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -847,6 +861,8 @@ These flags apply only to the current invocation — your persisted sandbox pref
 
 > **Breaking change — sandbox network isolation (v1.0.83+)**: On macOS and Linux, sandboxed commands can no longer reach services running on your own machine, including a server the sandboxed command itself starts on `127.0.0.1`. This means test suites that bind a local port will fail inside the sandbox. Turn on **Allow local network** in `/sandbox` to restore access to localhost. On Linux, sandboxing also now requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH` — install these if sandboxed commands start failing to launch. Additionally, Linux sandboxes now restrict network egress to the configured HTTP(S) proxy when one is set; this proxy mode requires `slirp4netns`, `util-linux` 2.35+, `iptables`, and `/dev/net/tun` access.
 
+**Computer Use and sandboxing** *(v1.0.129+)*: Built-in Computer Use is disabled by default when MCP sandboxing is enabled. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting, available through managed settings and the `/sandbox` dialog.
+
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
 
 **Browser-based OAuth login** *(v1.0.77+)*: `copilot login` now defaults to the browser (web) flow on local interactive terminals. A browser tab opens, you authenticate with GitHub, and the CLI is authorized without typing a device code. On remote or headless terminals (SSH sessions, CI), device code remains the default. You can force a specific flow with `--web-flow` or `--device-code`, or choose interactively with the `/login` command:
@@ -943,3 +959,7 @@ Now that you understand Copilot configuration, explore how to create powerful cu
 - **[Defining Custom Instructions](../defining-custom-instructions/)** - Create persistent context for your projects
 - **[Creating Effective Skills](../creating-effective-skills/)** - Build reusable task folders with bundled assets
 - **[Building Custom Agents](../building-custom-agents/)** - Develop specialized assistants
+
+## Further Reading
+
+- [GitHub Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)
