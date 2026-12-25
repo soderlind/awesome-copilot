@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,10 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+### Project Skills in `.copilot/`
+
+*(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/`, and MCP servers from `.copilot/mcp-config.json` (see [Understanding MCP Servers](../understanding-mcp-servers/)).
 
 ### Personal Skills Directory
 
@@ -491,6 +495,16 @@ The settings dialog supports search — type to filter settings by name. Changes
 ```
 
 These flags mirror the **Repo** and **Repo (local)** scope tabs available in the `/settings` dashboard (v1.0.71+), making it easier to manage per-repository vs. user-global configuration without ambiguity. In v1.0.71+, the `/settings` dashboard also shows **Repo** and **Repo (local)** tabs alongside the existing user-level view, giving you a unified place to see which settings are applied at each layer.
+
+*(v1.0.129+)* Malformed `settings.json` files produce actionable errors, and invalid settings produce warnings. Non-interactive runs exit with an error on malformed JSON instead of silently ignoring it, so check your CI configuration if a scripted run starts failing.
+
+*(v1.0.129+)* To keep access to a folder outside your workspace for future sessions in the same repository, save it with `/add-dir`. Eligible permission prompts offer the same option.
+
+```
+/add-dir ../shared-lib --save   # remember this folder for this repository
+/list-dirs                      # view saved folders
+/remove-dir                     # revoke saved access
+```
 
 GitHub Copilot CLI has two commands for managing session state, with distinct behaviours:
 
@@ -847,6 +861,8 @@ These flags apply only to the current invocation — your persisted sandbox pref
 
 > **Breaking change — sandbox network isolation (v1.0.83+)**: On macOS and Linux, sandboxed commands can no longer reach services running on your own machine, including a server the sandboxed command itself starts on `127.0.0.1`. This means test suites that bind a local port will fail inside the sandbox. Turn on **Allow local network** in `/sandbox` to restore access to localhost. On Linux, sandboxing also now requires `slirp4netns`, `nsenter`, `iptables`, `ip6tables`, `iptables-restore`, and `ip6tables-restore` on `PATH` — install these if sandboxed commands start failing to launch. Additionally, Linux sandboxes now restrict network egress to the configured HTTP(S) proxy when one is set; this proxy mode requires `slirp4netns`, `util-linux` 2.35+, `iptables`, and `/dev/net/tun` access.
 
+> **Computer Use and MCP sandboxing** *(v1.0.129+)*: When MCP sandboxing is enabled, the built-in Computer Use capability is disabled by default. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting or through the `/sandbox` dialog. Organization managed settings can also control this.
+
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
 
 **Browser-based OAuth login** *(v1.0.77+)*: `copilot login` now defaults to the browser (web) flow on local interactive terminals. A browser tab opens, you authenticate with GitHub, and the CLI is authorized without typing a device code. On remote or headless terminals (SSH sessions, CI), device code remains the default. You can force a specific flow with `--web-flow` or `--device-code`, or choose interactively with the `/login` command:
@@ -943,3 +959,4 @@ Now that you understand Copilot configuration, explore how to create powerful cu
 - **[Defining Custom Instructions](../defining-custom-instructions/)** - Create persistent context for your projects
 - **[Creating Effective Skills](../creating-effective-skills/)** - Build reusable task folders with bundled assets
 - **[Building Custom Agents](../building-custom-agents/)** - Develop specialized assistants
+- **[Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)** - Track new commands and settings
