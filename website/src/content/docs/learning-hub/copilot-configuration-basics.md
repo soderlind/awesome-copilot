@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-07
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,8 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+In trusted workspaces, Copilot CLI *(v1.0.129+)* also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Personal Skills Directory
 
@@ -517,6 +519,8 @@ copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
 ```
 
+To pick up where you left off across several sessions, `copilot --resume-all` *(v1.0.130 pre-release)* reopens the local sessions you had loaded when you last quit in the current folder.
+
 The `/session delete` command removes sessions you no longer need:
 
 ```
@@ -836,6 +840,14 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+The `--service-tier flex` flag *(v1.0.130 pre-release)* requests lower-cost processing in prompt mode (`-p`) on supported models. It's worth considering for automation that isn't time-sensitive; you can configure a timeout and an optional fallback to the standard tier.
+
+```bash
+copilot --service-tier flex -p "Draft release notes from the latest commits"
+```
+
+**Saved folder access** *(v1.0.129+)*: `/add-dir <dir> --save` (or an eligible permission prompt) keeps access to a directory for future sessions in the same repository. Use `/list-dirs` to review saved folders and `/remove-dir` to revoke access.
 
 **`allowDevToolAccess` sandbox setting** *(v1.0.78+ as `allowDevToolCaches`, renamed to `allowDevToolAccess` in v1.0.79 — breaking change)*: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access.
 
